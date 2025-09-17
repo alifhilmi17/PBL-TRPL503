@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+    <link rel="icon" href="../assets/logo/logo1.png">
+    <title>Data Perumahan</title>
+    <link href="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/style.min.css" rel="stylesheet" />
+    <link href="../css/styles.css" rel="stylesheet" />
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://unpkg.com/boxicons@2.1.4/dist/boxicons.js"></script>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+
+<body class="sb-nav-fixed">
+    <nav class="sb-topnav navbar navbar-expand navbar-light bg-light">
+        <!-- Navbar Brand-->
+        <a class="navbar-brand ps-3" href="../index.html"><img src="../assets/logo/logo1.png" alt="Logo"
+                style="height: 25px; width: 25px; margin-right: 10px;">Admin Perumahan</a>
+        <!-- Sidebar Toggle-->
+        <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" href="#!"><i
+                class="fas fa-bars"></i></button>
+        <!-- Navbar Search-->
+        <form class="d-none d-md-inline-block form-inline ms-auto me-0 me-md-3 my-2 my-md-0">
+
+        </form>
+        <!-- Navbar-->
+        <ul class="navbar-nav ms-auto ms-md-0 me-3 me-lg-4">
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown"
+                    aria-expanded="false"><i class="fas fa-user-cog"></i></a>
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                    <!-- <li><a class="dropdown-item" href="../profiladminweb.html">Profil</a></li> -->
+                    <!-- <li>
+                        <hr class="dropdown-divider" />
+                    </li> -->
+                    <li><a class="dropdown-item" href="../../fqperumahan/homepageperumahan.html">Kembali</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+    <div id="layoutSidenav">
+        <div id="layoutSidenav_nav">
+            <nav class="sb-sidenav accordion sb-sidenav-light" id="sidenavAccordion">
+                <div class="sb-sidenav-menu">
+                    <div class="nav"><br><br>
+
+                        <a class="nav-link" style="font-weight:400;" href="../index.html">
+                            <div class="sb-nav-link-icon"><i class="bx bxs-dashboard"></i>
+                            </div>
+                            Dashboard
+                        </a>
+
+                        <div class="sb-sidenav-menu-heading">Warga</div>
+                        <a class="nav-link" style="font-weight:400;" href="../warga/warga.html">
+                            <div class="sb-nav-link-icon"><i class="fas fa-users"></i></div>
+                            Manajemen Warga
+                        </a>
+
+                        <div class="sb-sidenav-menu-heading">Pelayanan</div>
+                        <a class="nav-link" style="font-weight:400;" href="../pelayanan/pelayananjasa.html">
+                            <div class="sb-nav-link-icon"><i class="fas fa-tools"></i></div>
+                            Manajemen layanan
+                        </a>
+                        <a class="nav-link active" style="font-weight:400;" href="#">
+                            <div class="sb-nav-link-icon"><i class="fas fa-home" style="color: #009688;"></i></div>
+                            Permintaan Layanan
+                        </a>
+                    </div>
+                </div>
+                <div class="sb-sidenav-footer">
+                    <div class="small">Masuk Sebagai:</div>
+                    ..Nama Admin..
+                </div>
+            </nav>
+        </div>
+        <div id="layoutSidenav_content">
+            <main>
+                <div class="container-fluid px-4">
+                    <h1 class="mt-4">Data Permintaan Layanan Oleh Warga</h1>
+                    <ol class="breadcrumb mb-4">
+                        <!-- <li class="breadcrumb-item"><a href="index.html"
+                                style="text-decoration: none; color: #6C757D;">Dashboard</a></li> -->
+                        <li class="breadcrumb-item active">Permintaan Layanan</li>
+                    </ol>
+                    <div class="card mb-4">
+                    </div>
+                    <div class="card mb-4" style="box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-table me-1"></i>
+                                <span>Permintaan</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <table id="datatablesSimple">
+                                <thead>
+                                    <tr>
+                                        <th>Nama Warga</th>
+                                        <th>Layanan</th>
+                                        <th>Tanggal Permintaan</th>
+                                        <th>Status</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tfoot>
+                                    <tr>
+                                        <th>Nama Warga</th>
+                                        <th>Layanan</th>
+                                        <th>Tanggal Permintaan</th>
+                                        <th>Status</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </tfoot>
+                                <tbody>
+                                    <tr>
+                                        <td>Tiger Nixon</td>
+                                        <td>System Architect</td>
+                                        <td>Edinburgh</td>
+                                        <td><span class="badge bg-primary">Dalam Antrean</span></td>
+                                        <td class="d-flex justify-content-between align-items-center">
+                                            <button class="btn btn-secondary btn-sm me-2"
+                                                onclick="toggleStatus(this)">Ubah Status</button>
+                                            <button class="btn btn-danger" onclick="confirmDelete()"><i
+                                                    class="far fa-trash-alt"
+                                                    style="font-size: 15px; color: white;"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Garrett Winters</td>
+                                        <td>Accountant</td>
+                                        <td>Tokyo</td>
+                                        <td><span class="badge bg-primary">Dalam Antrean</span></td>
+                                        <td class="d-flex justify-content-between align-items-center">
+                                            <button class="btn btn-secondary btn-sm me-2"
+                                                onclick="toggleStatus(this)">Ubah Status</button>
+                                            <button class="btn btn-danger" onclick="confirmDelete()"><i
+                                                    class="far fa-trash-alt"
+                                                    style="font-size: 15px; color: white;"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Tiger Nixon</td>
+                                        <td>System Architect</td>
+                                        <td>Edinburgh</td>
+                                        <td><span class="badge bg-primary">Dalam Antrean</span></td>
+                                        <td class="d-flex justify-content-between align-items-center">
+                                            <button class="btn btn-secondary btn-sm me-2"
+                                                onclick="toggleStatus(this)">Ubah Status</button>
+                                            <button class="btn btn-danger" onclick="confirmDelete()"><i
+                                                    class="far fa-trash-alt"
+                                                    style="font-size: 15px; color: white;"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Tiger Nixon</td>
+                                        <td>System Architect</td>
+                                        <td>Edinburgh</td>
+                                        <td><span class="badge bg-primary">Dalam Antrean</span></td>
+                                        <td class="d-flex justify-content-between align-items-center">
+                                            <button class="btn btn-secondary btn-sm me-2"
+                                                onclick="toggleStatus(this)">Ubah Status</button>
+                                            <button class="btn btn-danger" onclick="confirmDelete()"><i
+                                                    class="far fa-trash-alt"
+                                                    style="font-size: 15px; color: white;"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Garrett Winters</td>
+                                        <td>Accountant</td>
+                                        <td>Tokyo</td>
+                                        <td><span class="badge bg-primary">Dalam Antrean</span></td>
+                                        <td class="d-flex justify-content-between align-items-center">
+                                            <button class="btn btn-secondary btn-sm me-2"
+                                                onclick="toggleStatus(this)">Ubah Status</button>
+                                            <button class="btn btn-danger" onclick="confirmDelete()"><i
+                                                    class="far fa-trash-alt"
+                                                    style="font-size: 15px; color: white;"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Modal -->
+            <div class="modal fade" id="addPerumahanModal" tabindex="-1" aria-labelledby="addPerumahanModalLabel"
+                aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <!-- Modal Header -->
+                        <div class="modal-header">
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <!-- Modal Body -->
+                        <div class="modal-body">
+                            <!-- Form atau Konten Modal -->
+                            <form>
+                                <div class="row mb-3">
+                                    <label for="PerumahanName" class="col-sm-3 col-form-label"
+                                        style="font-weight: 400;">Nama Perumahan:</label>
+                                    <div class="col-sm-9">
+                                        <input type="text" class="form-control" id="PerumahanName"
+                                            placeholder="Masukkan nama Perumahan">
+                                    </div>
+                                </div>
+                                <div class="row mb-3">
+                                    <label for="PerumahanAddress" class="col-sm-3 col-form-label"
+                                        style="font-weight: 400;">Alamat:</label>
+                                    <div class="col-sm-9">
+                                        <input type="text" class="form-control" id="PerumahanAddress"
+                                            placeholder="Masukkan alamat Perumahan">
+                                    </div>
+                                </div>
+                                <!-- Tambahkan field lain jika diperlukan -->
+                            </form>
+                        </div>
+                        <!-- Modal Footer -->
+                        <div class="modal-footer">
+                            <!-- <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button> -->
+                            <button type="button" class="btn btn-primary"
+                                style="background-color: #605CA8; border: none;">Simpan</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="py-4 bg-light mt-auto">
+                <div class="container-fluid px-4">
+                    <div class="d-flex align-items-center justify-content-between small">
+                        <div class="text-muted">Copyright &copy; FixQuick 2024</div>
+                        <!-- <div>
+                            <a href="#">Privacy Policy</a>
+                            &middot;
+                            <a href="#">Terms &amp; Conditions</a>
+                        </div> -->
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
+        crossorigin="anonymous"></script>
+    <script src="../js/scripts.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/umd/simple-datatables.min.js"
+        crossorigin="anonymous"></script>
+    <script src="../js/datatables-simple-demo.js"></script>
+    <script src="../js/statuspermintaan.js"></script>
+    <script src="../js/hapusdatapermintaan.js"></script>
+
+</body>
+
+</html>

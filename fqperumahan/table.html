@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap">
+    <title>Tabel</title>
+    <style>
+        /* Existing styles */
+        .table-container {
+            width: 100%;
+            max-width: 1000px;
+            overflow-x: auto;
+            margin: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+        }
+
+        .control-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 10px 5px;
+        }
+
+        .add-button {
+            padding: 8px 12px;
+            font-size: 12px;
+            color: #fff;
+            background-color: #0e9a5d;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .add-button:hover {
+            background-color: #0c7a4a;
+        }
+
+        .search-container input {
+            padding: 8px;
+            font-size: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+         /* Pagination controls */
+         .pagination-container {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .pagination-container select {
+            margin-right: 10px;
+            padding: 5px;
+        }
+        /* Change button text to icon on small screens */
+        @media (max-width: 600px) {
+            .add-button::before {
+                content: "+";
+                font-size: 20px;
+            }
+
+            .add-button span {
+                display: none;
+            }
+        }
+        
+        .striped-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            overflow: hidden;
+        }
+
+        .striped-table th,
+        .striped-table td {
+            padding: 12px 15px;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        .striped-table thead {
+            background-color: #0e9a5d;
+            color: #ffffff;
+        }
+
+        .striped-table tbody tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .striped-table tbody tr:hover {
+            background-color: #e0e0e0;
+        }
+
+        .striped-table th {
+            font-weight: bold;
+        }
+
+        .striped-table td {
+            border-bottom: 1px solid #dddddd;
+        }
+
+        .status-in-process {
+            background-color: yellow;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #674141;
+        }
+
+        .search-container {
+            margin: 5px;
+            text-align: right;
+        }
+
+        .search-container input {
+            padding: 8px;
+            font-size: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .button-container {
+            margin: 10px;
+            text-align: left; /* Align button to the left */
+        }
+
+        .striped-table button {
+    background-color: #00a99d;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1em;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.striped-table button:hover {
+    background-color: #008f85;
+}
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding-top: 60px;
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 400px;
+            border-radius: 8px;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .modal input[type="text"],
+        .modal input[type="date"] {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .modal button {
+            padding: 8px 12px;
+            font-size: 12px;
+            color: #fff;
+            background-color: #0e9a5d;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="table-container">
+        <div class="control-container">
+            <button class="add-button" onclick="openModal()"><span>Tambah Warga</span></button>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Cari berdasarkan nama..." onkeyup="searchTable()">
+            </div>
+        </div>
+        <div class="pagination-container">
+            <label for="rowsPerPage">Tampilkan</label>
+            <select id="rowsPerPage" onchange="updateTable()">
+                <option value="5">5</option>
+                <option value="10" selected>10</option>
+                <option value="15">15</option>
+                <option value="20">20</option>
+            </select>
+            <span>baris per halaman</span>
+        </div>
+        <table class="striped-table" id="dataTable">
+            <thead>
+                <tr>
+                    <th>Nomor Invoice</th>
+                    <th>Nama Warga</th>
+                    <th>Penyedia Layanan</th>
+                    <th>Jenis Layanan</th>
+                    <th>Tanggal Pesan</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>John Doe</td>
+                    <td>Penyedia A</td>
+                    <td>Engineer</td>
+                    <td>2023-01-01</td>
+                    <td><button onclick="openDetailModal('John Doe', 'Penyedia A', 'Engineer', '2023-01-01')">Detail</button></td>
+                </tr>
+                <!-- Additional rows can go here -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Modal for adding a resident -->
+    <div id="addModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Tambah Data Warga</h2>
+            <form id="addResidentForm">
+                <input type="text" id="name" placeholder="Nama Warga" required>
+                <input type="text" id="serviceProvider" placeholder="Penyedia Layanan" required>
+                <input type="text" id="serviceType" placeholder="Jenis Layanan" required>
+                <input type="date" id="orderDate" required>
+                <button type="button" onclick="addResident()">Simpan</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for resident details -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeDetailModal()">&times;</span>
+            <h2>Data Detail Warga</h2>
+            <p><strong>Nama Warga:</strong> <span id="detailName"></span></p>
+            <p><strong>Penyedia Layanan:</strong> <span id="detailServiceProvider"></span></p>
+            <p><strong>Jenis Layanan:</strong> <span id="detailServiceType"></span></p>
+            <p><strong>Tanggal Pesan:</strong> <span id="detailOrderDate"></span></p>
+        </div>
+    </div>
+
+    <script>
+        function searchTable() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toLowerCase();
+            const table = document.getElementById('dataTable');
+            const tr = table.getElementsByTagName('tr');
+
+            for (let i = 1; i < tr.length; i++) {
+                const td = tr[i].getElementsByTagName('td');
+                let rowVisible = false;
+
+                for (let j = 0; j < td.length; j++) {
+                    if (td[j] && td[j].textContent.toLowerCase().includes(filter)) {
+                        rowVisible = true;
+                    }
+                }
+                tr[i].style.display = rowVisible ? '' : 'none';
+            }
+        }
+
+        function openModal() {
+            document.getElementById('addModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('addModal').style.display = 'none';
+        }
+
+        function openDetailModal(name, serviceProvider, serviceType, orderDate) {
+            document.getElementById('detailName').textContent = name;
+            document.getElementById('detailServiceProvider').textContent = serviceProvider;
+            document.getElementById('detailServiceType').textContent = serviceType;
+            document.getElementById('detailOrderDate').textContent = orderDate;
+            document.getElementById('detailModal').style.display = 'block';
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detailModal').style.display = 'none';
+        }
+
+        function addResident() {
+            const name = document.getElementById('name').value;
+            const serviceProvider = document.getElementById('serviceProvider').value;
+            const serviceType = document.getElementById('serviceType').value;
+            const orderDate = document.getElementById('orderDate').value;
+            
+            const table = document.getElementById('dataTable').getElementsByTagName('tbody')[0];
+            const newRow = table.insertRow();
+
+            newRow.innerHTML = `
+                <td>${table.rows.length}</td>
+                <td>${name}</td>
+                <td>${serviceProvider}</td>
+                <td>${serviceType}</td>
+                <td>${orderDate}</td>
+                <td><button onclick="openDetailModal('${name}', '${serviceProvider}', '${serviceType}', '${orderDate}')">Detail</button></td>
+            `;
+            closeModal();
+        }
+    </script>
+</body>
+
+</html>

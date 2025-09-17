@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap">
+    <title>Tabel</title>
+    <style>
+        .table-container {
+            width: 100%;
+            max-width: 1000px;
+            overflow-x: auto;
+            margin: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+        }
+
+        .striped-table {
+            width: 100%;
+            border-collapse: separate; /* Changed to separate */
+            border-spacing: 0; /* Added to remove spacing */
+            overflow: hidden;
+        }
+
+        .striped-table th,
+        .striped-table td {
+            padding: 12px 15px;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        .striped-table thead {
+            background-color: #0e9a5d;
+            color: #ffffff;
+            border-top-left-radius: 5px; /* Added */
+            border-top-right-radius: 5px; /* Added */
+        }
+
+        .striped-table tbody tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .striped-table tbody tr:hover {
+            background-color: #e0e0e0;
+        }
+
+        .striped-table th {
+            font-weight: bold;
+        }
+
+        .striped-table td {
+            border-bottom: 1px solid #dddddd;
+        }
+
+        .status-in-process {
+            background-color: yellow;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #674141;
+        }
+
+        .search-container {
+            margin: 5px;
+            text-align: right;
+        }
+
+        .search-container input {
+            padding: 8px;
+            font-size: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="table-container">
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Cari berdasarkan nama..." onkeyup="searchTable()">
+        </div>
+        <table class="striped-table" id="dataTable">
+            <thead>
+                <tr>
+                    <th>Nomor Invoice</th>
+                    <th>Nama Warga</th>
+                    <th>Penyedia Layanan</th>
+                    <th>Jenis Layanan</th>
+                    <th>Tanggal pesan</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>John Doe</td>
+                    <td>30</td>
+                    <td>Engineer</td>
+                    <td>New York</td>
+                    <td><span class="status-in-process">Dalam Proses</span></td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Jane Smith</td>
+                    <td>28</td>
+                    <td>Designer</td>
+                    <td>Los Angeles</td>
+                    <td><span class="status-in-process">Dalam Proses</span></td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Michael Johnson</td>
+                    <td>35</td>
+                    <td>Developer</td>
+                    <td>Chicago</td>
+                    <td><span class="status-in-process">Dalam Proses</span></td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>Emily Davis</td>
+                    <td>24</td>
+                    <td>Teacher</td>
+                    <td>Houston</td>
+                    <td><span class="status-in-process">Dalam Proses</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        function searchTable() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toLowerCase();
+            const table = document.getElementById('dataTable');
+            const tr = table.getElementsByTagName('tr');
+
+            for (let i = 1; i < tr.length; i++) { // Start from 1 to skip the header row
+                const td = tr[i].getElementsByTagName('td');
+                let rowVisible = false;
+
+                for (let j = 1; j < td.length; j++) { // Start from 1 to skip the first column
+                    if (td[j].textContent.toLowerCase().includes(filter)) {
+                        rowVisible = true;
+                        break;
+                    }
+                }
+
+                tr[i].style.display = rowVisible ? '' : 'none';
+            }
+        }
+    </script>
+</body>
+
+</html>

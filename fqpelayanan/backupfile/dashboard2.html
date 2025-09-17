@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FixQuick</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="font-DM Sans">
+    <nav class="navbar">
+        <div class="navbar-logo">
+            <img src="assets/img/logo1.png" alt="FixQuick logo" class="logo">
+            <span class="logo-text">FixQuick</span>
+        </div>
+        <div class="navbar-menu">
+            <a href="#" class="menu-link">Hubungi kami</a>
+            <button class="logout-button">Keluar</button>
+            <i class="fas fa-user-circle menu-icon"></i>
+            <i class="fas fa-cog menu-icon"></i>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="hero">
+            <p class="hero-text">Pelayanan yang ramah dan handal</p>
+            <h1 class="hero-title">Pelayanan</h1>
+            <div class="hero-services">
+                <div class="service-category">jasa</div>
+                <h1 class="service-title">profesional</h1>
+            </div>
+            <p class="hero-description">Saat anda melakukan sesuatu yang penting atau sedang tidak bisa menangani masalah sendiri, kami akan sedia membantu segala sesuatu yang tidak bisa anda selesaikan</p>
+        </div><br>
+        
+        <div class="services-intro">
+            <h1 class="services-title">Pelayanan jasa <br>yang kami sediakan</h1>
+            <p class="services-description">Anda bisa memilih salah satu pelayanan jasa yang kami <br>sediakan sesuai dengan kebutuhan anda saat ini</p>
+        </div><br>
+        
+        <div class="service-options">
+            <span id="bersih-bersih" class="service-tab active">Layanan bersih-bersih</span>
+            <span id="perbaikan-ac" class="service-tab">Layanan perbaikan AC</span>
+            <span id="perbaikan-listrik" class="service-tab">Layanan perbaikan listrik</span>
+            <span id="perbaikan-ledeng" class="service-tab">Layanan perbaikan ledeng</span>
+        </div>
+        <br>
+
+        <div class="card-container">
+            <!-- Card Layanan Bersih-bersih -->
+            <div id="card-bersih-bersih" class="card service-card">
+                <div class="card-header">
+                    <h2 class="card-title">Ibu Fitriani</h2>
+                    <div class="rating">
+                        <i class="fas fa-star star-icon"></i>
+                        <i class="fas fa-star star-icon"></i>
+                        <i class="fas fa-star star-icon"></i>
+                        <i class="fas fa-star star-icon"></i>
+                        <i class="fas fa-star star-icon"></i>
+                    </div>
+                </div>
+                <img src="https://storage.googleapis.com/a1aa/image/MAlZl96qD8amPR47kLZCmsMvSKw6VCplkAV5ylbaQaGnPl7E.jpg" alt="A woman holding a basket of cleaning supplies" class="card-image">
+                <div class="card-footer">
+                    <p class="card-price mr-3">Rp 25.000/jam</p>
+                    <button class="order-button">Pesan</button>
+                </div>
+            </div>
+
+            <!-- Card Layanan Perbaikan AC -->
+            <div id="card-perbaikan-ac" class="card service-card" style="display: none;">
+                <div class="card-header">
+                    <h2 class="card-title">Pak Joko</h2>
+                    <div class="rating">
+                        <i class="fas fa-star star-icon"></i>
+                        <i class="fas fa-star star-icon"></i>
+                        <i class="fas fa-star star-icon"></i>
+                        <i class="fas fa-star star-icon"></i>
+                        <i class="fas fa-star star-icon"></i>
+                    </div>
+                </div>
+                <img src="https://example.com/ac-repair.jpg" alt="AC repair" class="card-image">
+                <div class="card-footer">
+                    <p class="card-price mr-3">Rp 50.000/jam</p>
+                    <button class="order-button">Pesan</button>
+                </div>
+            </div>
+
+            <!-- Card Layanan Perbaikan Listrik -->
+            <div id="card-perbaikan-listrik" class="card service-card" style="display: none;">
+                <div class="card-header">
+                    <h2 class="card-title">Bapak Sugiarto</h2>
+                    <div class="rating">
+                        <i class="fas fa-star star-icon"></i>
+                        <i class="fas fa-star star-icon"></i>
+                        <i class="fas fa-star star-icon"></i>
+                        <i class="fas fa-star star-icon"></i>
+                        <i class="fas fa-star star-icon"></i>
+                    </div>
+                </div>
+                <img src="https://example.com/electrical-repair.jpg" alt="Electrical repair" class="card-image">
+                <div class="card-footer">
+                    <p class="card-price mr-3">Rp 60.000/jam</p>
+                    <button class="order-button">Pesan</button>
+                </div>
+            </div>
+
+            <!-- Card Layanan Perbaikan Ledeng -->
+            <div id="card-perbaikan-ledeng" class="card service-card" style="display: none;">
+                <div class="card-header">
+                    <h2 class="card-title">Ibu Rina</h2>
+                    <div class="rating">
+                        <i class="fas fa-star star-icon"></i>
+                        <i class="fas fa-star star-icon"></i>
+                        <i class="fas fa-star star-icon"></i>
+                        <i class="fas fa-star star-icon"></i>
+                        <i class="fas fa-star star-icon"></i>
+                    </div>
+                </div>
+                <img src="https://example.com/plumbing-repair.jpg" alt="Plumbing repair" class="card-image">
+                <div class="card-footer">
+                    <p class="card-price mr-3">Rp 45.000/jam</p>
+                    <button class="order-button">Pesan</button>
+                </div>
+            </div>
+        </div>
+    </main><br>
+
+    <footer class="py-8" style="border-top: 2px solid #bdbebf;">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center">
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-800"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="text-gray-800"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="text-gray-800"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-gray-800"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+                <div class="flex space-x-16">
+                    <div>
+                        <h5 class="font-bold text-gray-800 mb-2">COMPANY</h5>
+                        <ul class="space-y-1">
+                            <li><a href="#" class="text-gray-800">About Us</a></li>
+                            <li><a href="#" class="text-gray-800">Career</a></li>
+                            <li><a href="#" class="text-gray-800">Press</a></li>
+                            <li><a href="#" class="text-gray-800">Blog</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h5 class="font-bold text-gray-800 mb-2">SERVICES</h5>
+                        <ul class="space-y-1">
+                            <li><a href="#" class="text-gray-800">Residential</a></li>
+                            <li><a href="#" class="text-gray-800">Office Cleaning</a></li>
+                            <li><a href="#" class="text-gray-800">Commercial Cleaning</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h5 class="font-bold text-gray-800 mb-2">SUPPORT</h5>
+                        <ul class="space-y-1">
+                            <li><a href="#" class="text-gray-800">Contact Us</a></li>
+                            <li><a href="#" class="text-gray-800">FAQ's</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 text-left text-gray-500 text-sm">
+                © FixQuick. All rights reserved. · <a href="#" class="text-gray-500">Terms of Service</a> · <a href="#" class="text-gray-500">Privacy Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const tabs = document.querySelectorAll('.service-tab');
+        const cards = document.querySelectorAll('.service-card');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Sembunyikan semua card
+                cards.forEach(card => card.style.display = 'none');
+                
+                // Tampilkan card sesuai layanan yang diklik
+                const serviceId = `card-${this.id}`;
+                document.getElementById(serviceId).style.display = 'block';
+
+                // Tambahkan kelas active pada tab yang dipilih
+                tabs.forEach(tab => tab.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

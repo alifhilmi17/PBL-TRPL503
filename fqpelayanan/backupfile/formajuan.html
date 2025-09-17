@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="CodeHim">
+  <title> Ajukan Layanan </title>
+  <!-- Style CSS -->
+  <link rel="stylesheet" href="./css/style.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css?family=Roboto+Condensed:400,700');
+
+.cd__main{
+  font-family: 'DM Sans', sans-serif;
+}
+.cd__main .container{
+  width: 100%;
+  padding-right: 15px;
+  padding-left: 15px;
+  margin-right: auto;
+  margin-left: auto;
+}
+@media (min-width: 1200px)
+{
+  .cd__main .container{
+    max-width: 1140px;
+  }
+}
+.cd__main .d-flex{
+  display: flex;
+  flex-direction: row;
+  background: #f6f6f6;
+  border-radius: 0 0 5px 5px;
+  padding: 25px;
+}
+.cd__main form{
+  flex: 4;
+}
+.cd__main .title{
+  background-color: #009688;
+  border-radius:5px 5px 0 0 ;
+  padding: 20px;
+  color: #f6f6f6;
+}
+.cd__main h2{
+  margin: 0;
+  padding-left: 15px; 
+}
+.cd__main .required{
+  color: red;
+}
+.cd__main label input, label select{
+  border-radius: 8px;
+}
+.cd__main label{
+  font-weight: bold;
+}
+.cd__main label, table{
+  display: block;
+  margin: 15px;
+}
+.cd__main label>span{
+  float: left;
+  width: 25%;
+  margin-top: 12px;
+  padding-right: 10px;
+}
+.cd__main label>option{
+  float: left;
+  width: 25%;
+  margin-top: 12px;
+  padding-right: 10px;
+}
+.cd__main label input:focus,
+.cd__main label select:focus{
+  outline: none;
+  border-color: #00695c;
+  background-color: #fff;
+  box-shadow: 0 0 5px rgba(0, 150, 136, 0.5);
+}
+.cd__main input[type="text"], input[type="tel"], input[type="email"], select
+{
+  width: 70%;
+  height: 30px;
+  padding: 5px 10px;
+  margin-bottom: 10px;
+  border: 1px solid #dadada;
+  color: rgb(29, 29, 29);
+}
+.cd__main select{
+  width: 72%;
+  height: 45px;
+  padding: 5px 10px;
+  margin-bottom: 10px;
+}
+  </style>
+</head>
+
+<body>
+  <!--$%adsense%$-->
+  <main class="cd__main">
+    <!-- Start DEMO HTML (Use the following code into your project)-->
+    <div class="container">
+      <div class="title">
+        <h2>Form Pengajuan Layanan</h2>
+      </div>
+      <div class="d-flex">
+        <form action="" method="">
+          <label>
+            <span class="fname">Nama Penyedia <span class="required">*</span></span>
+            <input type="text" name="fname" placeholder="Masukkan Nama Anda">
+          </label>
+          <label>
+            <span class="lname">Email <span class="required">*</span></span>
+            <input type="text" name="lname" placeholder="Masukkan Email Anda">
+          </label>
+          <label>
+            <span class="lname">Nomor Telepon <span class="required">*</span></span>
+            <input type="text" name="lname" placeholder="Masukkan Nomor Telepon Anda">
+          </label>
+          <label>
+            <span>Nomor Izin Usaha (Optional)</span>
+            <input type="text" name="cn" placeholder="Nomor Izin Usaha (Jika Ada)">
+          </label>
+          <label>
+            <span>Prumahan <span class="required">*</span></span>
+            <select name="selection">
+              <option value="select">Pilih Perumahan...</option>
+              <option value="AFG">Afghanistan</option>
+              <option value="ALA">Åland Islands</option>
+              <option value="ALB">Albania</option>
+              <option value="DZA">Algeria</option>
+              <option value="ASM">American Samoa</option>
+              <option value="AND">Andorra</option>
+            </select>
+          </label>
+          <label>
+            <span>Alamat <span class="required">*</span></span>
+            <input type="text" name="houseadd" placeholder="Masukkan Alamat Jasa Anda" required>
+          </label>
+          <label>
+            <span>Kategori Jasa<span class="required">*</span></span>
+            <input type="text" name="city" placeholder="misalnya: Kebersihan, Perbaikan, Keamanan">
+          </label>
+          <label>
+            <span>Deskripsi <span class="required">*</span></span>
+            <input type="text" name="city" placeholder="Deskripsi singkat layanan jasa Anda">
+          </label>
+          <label>
+            <span>Harga <span class="required">*</span></span>
+            <input type="text" name="city" placeholder="Masukkan Harga layanan Anda">
+          </label>
+        </form>
+      </div>
+    </div>
+    <!-- END EDMO HTML (Happy Coding!)-->
+  </main>
+  <!-- Script JS -->
+  <script src="./js/script.js"></script>
+  <!--$%analytics%$-->
+</body>
+
+</html>

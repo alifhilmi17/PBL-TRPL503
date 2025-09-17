@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Efek Ledakan Ulang Tahun</title>
+    <style>
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #f00;
+            /* Ganti dengan warna yang Anda suka */
+            border-radius: 50%;
+            animation: confettiFall 2s linear infinite;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <button id="birthdayButton">Selamat Ulang Tahun!</button>
+    <div id="confettiContainer"></div>
+    <script>
+        const button = document.getElementById('birthdayButton');
+        const confettiContainer = document.getElementById('confettiContainer');
+
+        button.addEventListener('click', () => {
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + '%'; // Posisi acak di sumbu x
+                confettiContainer.appendChild(confetti);
+            }
+
+            setTimeout(() => {
+                confettiContainer.innerHTML = ''; // Hapus confetti setelah beberapa saat
+            }, 2000);
+        });
+    </script>
+</body>
+
+</html>
